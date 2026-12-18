@@ -1,0 +1,52 @@
+# Source of truth for the demo and tutorial catalog.
+# Each entry points to a repository. The repository's own README remains the
+# source of truth for setup and instructions; keep this file to a short summary.
+#
+# Fields:
+#   id          short slug, unique
+#   title       name shown to faculty
+#   repo        GitHub repository under tulane-ai-center
+#   summary     one or two sentences: what the demo does and what it teaches
+#   audience    who it is for
+#   interface   how people run it
+#   requires    what they need before starting (accounts, keys, software)
+#   data        "synthetic", "sample" (synthetic, bundled with the tutorial), or "user-supplied"
+#   status      "active", "archived"
+
+demos:
+  - id: claude-tulane
+    title: Use Claude with TulaneAI
+    repo: claude-demo
+    summary: >-
+      Connect Claude to TulaneAI and ask it questions about a sample survey dataset in
+      plain English. Claude writes and runs the analysis code.
+    audience: Faculty and staff new to AI-assisted data analysis; bootcamp participants.
+    interface: Claude desktop app, terminal, or GitHub Codespaces in a browser.
+    requires: TulaneAI API key. Setup scripts install Claude Code and Python.
+    data: sample
+    status: active
+
+  - id: annotation-lab
+    title: Annotation Lab
+    repo: llm-annotation-demo
+    summary: >-
+      Send a list of items to a model with one prompt, then score the model's answers
+      against a human coder's answers using Cohen's kappa, field by field.
+    audience: Researchers who annotate text or other data and want to test whether a model agrees with human coders.
+    interface: Single-page web app. Run it locally with Node 18 or later, or use the hosted copy.
+    requires: TulaneAI API key or an Anthropic API key. Your data goes to the model provider you choose.
+    data: user-supplied
+    status: active
+
+  - id: water-ai
+    title: Water AI Demo
+    repo: water-ai-demo
+    summary: >-
+      Exploratory analysis of water molecules in optimized periodic structures. The app
+      measures O–H bond lengths and H–O–H angles and shows distributions, relationships,
+      and 3D views.
+    audience: Chemistry and materials researchers who work with DFT-style geometry files.
+    interface: Local Streamlit app run from Python.
+    requires: Python 3 with the packages in water_eda/requirements-dev.txt.
+    data: synthetic
+    status: active
